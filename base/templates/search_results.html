@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Search results for "{{ query }}" | Indore Tutorials{% endblock %}
+{% block title %}Search results for "{{ query }}" | EduTrellis{% endblock %}
 {% block seo_meta %}{% include "partials/seo_meta.html" with seo_title="Search" seo_noindex=True %}{% endblock %}
 
 {% block content %}
@@ -53,7 +53,7 @@
     
     .section-count {
         background: var(--brand-primary);
-        color: var(--brand-on-primary, #14141b);
+        color: var(--brand-on-primary, #fff);
         padding: 4px 12px;
         border-radius: 12px;
         font-size: 14px;
@@ -206,7 +206,7 @@
         display: inline-block;
         padding: 12px 24px;
         background: var(--brand-primary);
-        color: var(--brand-on-primary, #14141b);
+        color: var(--brand-on-primary, #fff);
         text-decoration: none;
         border-radius: 6px;
         font-weight: 600;

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ test.title }} Result | Indore Tutorials</title>
+    <title>{{ test.title }} Result | EduTrellis</title>
     {% include "partials/seo_meta.html" with seo_title=test.title seo_noindex=True %}
     <link rel="stylesheet" href="{% static 'css/fontawesome/all.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/typography.css' %}">
@@ -107,7 +107,7 @@
             font-weight: 700; text-decoration: none; color: #fff; font-size: 15px;
         }
         .btn-review { background: linear-gradient(45deg, #f59e0b, #d97706); }
-        .btn-retry { background: linear-gradient(45deg, #FCBC00, #E59C00); color: #14141b; }
+        .btn-retry { background: linear-gradient(45deg, #DC2626, #B91C1C); color: #fff; }
         .btn-series { background: linear-gradient(45deg, #14141b, #2c2c38); }
         .btn-home { background: #fff; color: var(--ink); border: 1px solid var(--line); }
 
@@ -318,7 +318,7 @@
 <script>
     // A short celebration for passing
     setTimeout(function () {
-        const colors = ['#FCBC00', '#14141b', '#f59e0b', '#ffffff', '#22c55e'];
+        const colors = ['#DC2626', '#14141b', '#f59e0b', '#ffffff', '#22c55e'];
         for (let i = 0; i < 60; i++) {
             setTimeout(() => {
                 const c = document.createElement('div');

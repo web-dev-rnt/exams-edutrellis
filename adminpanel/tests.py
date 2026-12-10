@@ -99,7 +99,7 @@ class SignupAnalyticsTests(TestCase):
             password='test-password',
             first_name='Amit',
             last_name='Sharma',
-            contact_number='7489699909',
+            contact_number='9194130645',
         )
         User.objects.create_user(
             email='different@example.com',

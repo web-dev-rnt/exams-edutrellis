@@ -45,6 +45,7 @@ def main():
         webp(f"auth_{page}_mobile", BRAND / f"auth-{page}-mobile.webp")
 
     png(load("logo_inline"), BRAND / "logo-inline.png")
+    png(load("logo_nav"), BRAND / "logo-nav.png")
     png(load("logo_compact"), BRAND / "logo-compact.png")
     png(load("logo_compact_light"), BRAND / "logo-compact-light.png")
     png(load("logo_horizontal"), BRAND / "logo-horizontal.png")
@@ -60,7 +61,7 @@ def main():
     icon.save(BRAND / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
 
     # Legacy fallbacks referenced directly by templates and the PWA manifest.
-    png(load("logo_inline"), IMG / "mainlogo.png")
+    png(load("logo_nav"), IMG / "mainlogo.png")
     png(load("logo_horizontal_light"), IMG / "footerlogo.png")
     png(maskable, IMG / "icon-192.png", (192, 192))
     png(maskable, IMG / "icon-512.png")

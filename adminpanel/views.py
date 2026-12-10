@@ -1380,13 +1380,13 @@ def about_us_section_edit(request):
     """Edit About Us main section"""
     about_us, _ = AboutUsSection.objects.get_or_create(
         defaults={
-            'company_name': 'Indore Tutorials',
-            'heading': 'About Indore Tutorials',
+            'company_name': 'EduTrellis',
+            'heading': 'About EduTrellis',
             'description': (
-                "India's fastest-growing one-stop exam prep platform (Trusted by over 4 crore users!).\n"
-                'We empower exam aspirants with affordable online live classes, mock tests, e-books, and personalized '
-                'learning journeys across 1,600+ national and state exams. Maximize your success with best-in-class '
-                'technology, analytics, and top educators!'
+                "EduTrellis is an online test series platform that has trained 10,000+ students.\n"
+                'We help exam aspirants practise with exam-pattern mock tests, previous year papers and '
+                'chapter-wise tests for school boards and competitive exams, with instant results, detailed '
+                'solutions and performance analysis.'
             ),
         }
     )
@@ -1537,7 +1537,7 @@ def auth_page_settings_edit(request):
 @login_required
 def navbar_settings_edit(request):
     navbar_settings, _ = NavbarSettings.objects.get_or_create(
-        defaults={'contact_number': '7489699909', 'contact_hours': '(10 AM to 7 PM)', 'search_placeholder': 'Search courses'}
+        defaults={'contact_number': '9194130645', 'contact_hours': '(Mon to Fri, 10 AM to 7 PM)', 'search_placeholder': 'Search courses'}
     )
     if request.method == 'POST':
         form = NavbarSettingsForm(request.POST, request.FILES, instance=navbar_settings)
@@ -1569,7 +1569,7 @@ def footer_edit(request):
 @login_required
 def footer_settings_edit(request):
     footer_settings, _ = FooterSettings.objects.get_or_create(
-        defaults={'email': 'indoretutorial1857@gmail.com', 'copyright_text': 'Copyright © 2026 Indore Tutorials. All rights reserved.'}
+        defaults={'email': 'support@edutrellis.in', 'copyright_text': 'Copyright © 2026 EduTrellis. All rights reserved.'}
     )
     if request.method == 'POST':
         form = FooterSettingsForm(request.POST, request.FILES, instance=footer_settings)

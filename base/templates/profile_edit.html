@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Edit Profile | Indore Tutorials{% endblock %}
+{% block title %}Edit Profile | EduTrellis{% endblock %}
 {% block seo_meta %}{% include "partials/seo_meta.html" with seo_title="Edit Profile" seo_noindex=True %}{% endblock %}
 {% block content %}
 {% include 'message.html' %}
@@ -43,7 +43,7 @@
   .profile-actions { display:flex; gap:10px; justify-content:flex-end; margin-top: 6px; }
 
   .btn-primary {
-    background:var(--brand-primary); color:var(--brand-on-primary, #14141b); border:none; border-radius:12px; padding:12px 18px; font-weight:800; cursor:pointer;
+    background:var(--brand-primary); color:var(--brand-on-primary, #fff); border:none; border-radius:12px; padding:12px 18px; font-weight:800; cursor:pointer;
     box-shadow:0 2px 8px rgba(var(--brand-primary-rgb),0.25); transition: background 0.2s;
   }
   .btn-primary:hover { background:var(--brand-primary-dark); }
@@ -102,7 +102,7 @@
   }
   .profile-hero-avatar {
     width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
-    background: var(--brand-primary); color: #14141b; font-size: 26px; font-weight: 800; border: 3px solid rgba(255,255,255,.15);
+    background: var(--brand-primary); color: #fff; font-size: 26px; font-weight: 800; border: 3px solid rgba(255,255,255,.15);
   }
   .profile-hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
   .profile-hero-info { flex: 1; min-width: 200px; }
@@ -115,7 +115,7 @@
     display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 10px;
     background: rgba(255,255,255,.08); color: #fff; font-size: .88rem; font-weight: 700; text-decoration: none;
   }
-  .profile-hero-links a:hover { background: var(--brand-primary); color: #14141b; }
+  .profile-hero-links a:hover { background: var(--brand-primary); color: #fff; }
   .profile-hero-links i { color: var(--brand-primary); }
   .profile-hero-links a:hover i { color: #14141b; }
 

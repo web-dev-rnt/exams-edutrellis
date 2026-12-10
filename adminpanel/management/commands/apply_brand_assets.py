@@ -16,17 +16,17 @@ from adminpanel.models import (
 )
 
 BRAND_DIR = Path(settings.BASE_DIR) / "base" / "static" / "img" / "brand"
-BRAND_COLOR = "#FCBC00"
+BRAND_COLOR = "#DC2626"
 
 # (title, alt text, display order, artwork number -> banner-<n>-desktop/mobile.webp)
 BANNERS = [
-    ("Free Test Series for 3 Months", "Indore Tutorials - free test series for 3 months, all mock tests unlocked", 1, 5),
-    ("Learn Smarter, Score Higher", "Indore Tutorials - live classes, video courses and test series", 2, 1),
-    ("Ace Your Board Exams", "Indore Tutorials - chapter-wise tests and board mocks for CBSE, ICSE, UP Board, NIOS and state boards", 3, 6),
-    ("Boost Your Score with Smart Tests", "Indore Tutorials - mock tests, PYQs and all-India rank", 4, 2),
-    ("Crack Your Dream Exam", "Indore Tutorials - full mocks, PYQ papers and topic tests for 100+ competitive exams", 5, 7),
-    ("Knowledge That Costs Nothing", "Indore Tutorials - knowledge that costs nothing, empowers everything", 6, 3),
-    ("Learn Anytime, Anywhere", "Indore Tutorials - video lectures, notes and e-books", 7, 4),
+    ("Free Test Series for 3 Months", "EduTrellis - free test series for 3 months, all mock tests unlocked", 1, 5),
+    ("Learn Smarter, Score Higher", "EduTrellis - live classes, video courses and test series", 2, 1),
+    ("Ace Your Board Exams", "EduTrellis - chapter-wise tests and board mocks for CBSE, ICSE, UP Board, NIOS and state boards", 3, 6),
+    ("Boost Your Score with Smart Tests", "EduTrellis - mock tests, PYQs and all-India rank", 4, 2),
+    ("Crack Your Dream Exam", "EduTrellis - full mocks, PYQ papers and topic tests for 100+ competitive exams", 5, 7),
+    ("Knowledge That Costs Nothing", "EduTrellis - knowledge that costs nothing, empowers everything", 6, 3),
+    ("Learn Anytime, Anywhere", "EduTrellis - video lectures, notes and e-books", 7, 4),
 ]
 
 
@@ -50,7 +50,7 @@ def attach(instance, field_name, filename):
 
 class Command(BaseCommand):
     help = (
-        "Apply the Indore Tutorials brand artwork (logo, favicon, banners, login/signup images) "
+        "Apply the EduTrellis brand artwork (logo, favicon, banners, login/signup images) "
         "and brand color to the site settings. Run design/brand_assets/export.py first if you "
         "re-rendered the artwork. Safe to run more than once."
     )
@@ -68,7 +68,7 @@ class Command(BaseCommand):
         theme.save()
 
         navbar = NavbarSettings.objects.first() or NavbarSettings()
-        attach(navbar, "logo", "logo-inline.png")
+        attach(navbar, "logo", "logo-nav.png")
         attach(navbar, "favicon", "favicon.png")
         navbar.save()
 

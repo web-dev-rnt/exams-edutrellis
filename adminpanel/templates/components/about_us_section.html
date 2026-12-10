@@ -9,7 +9,7 @@
         {% if about_us.logo %}
           <img loading="lazy" decoding="async" src="{{ about_us.logo.url }}" alt="{{ about_us.company_name }} Logo" class="aboutus-logo">
         {% else %}
-          <img loading="lazy" decoding="async" src="{% load static %}{% static 'img/mainlogo.png' %}" alt="Indore Tutorials Logo" class="aboutus-logo">
+          <img loading="lazy" decoding="async" src="{% load static %}{% static 'img/mainlogo.png' %}" alt="EduTrellis Logo" class="aboutus-logo">
         {% endif %}
         <div class="aboutus-company">{{ about_us.company_name }}</div>
       </div>
@@ -63,7 +63,7 @@
       <div class="aboutus-why">
         <div class="aboutus-why-title">
           <i class="fa-regular fa-lightbulb"></i>
-          Why Choose {{ about_us.company_name|default:"Indore Tutorials" }}?
+          Why Choose {{ about_us.company_name|default:"EduTrellis" }}?
         </div>
         <ul class="aboutus-why-list">
           {% for item in why_choose_items %}
@@ -232,7 +232,7 @@
 }
 
 .aboutus-social {
-  color: var(--brand-on-primary, #14141b);
+  color: var(--brand-on-primary, #fff);
   background: var(--brand-primary);
   width: 38px; 
   height: 38px;

@@ -106,7 +106,7 @@
                     <div class="preview-content">
                         {% if type == 'why_choose' %}
                             <div class="preview-title" id="preview-title">
-                                {% if item.title %}{{ item.title }}{% else %}Trusted by 4+ crore learners{% endif %}
+                                {% if item.title %}{{ item.title }}{% else %}Trusted by 10,000+ students{% endif %}
                             </div>
                             <div class="preview-description" id="preview-description">
                                 {% if item.description %}{{ item.description }}{% else %}Sample description text{% endif %}
@@ -246,7 +246,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 previewIcon.className = iconInput.value || 'fa fa-user-circle';
             }
             if (titleInput && previewTitle) {
-                previewTitle.textContent = titleInput.value || 'Trusted by 4+ crore learners';
+                previewTitle.textContent = titleInput.value || 'Trusted by 10,000+ students';
             }
             if (descriptionInput && previewDescription) {
                 previewDescription.textContent = descriptionInput.value || 'Sample description text';

@@ -45,7 +45,7 @@
 .course-tabs .tab.active, .course-tabs .tab:hover,
 .live-tabs .tab.active, .live-tabs .tab:hover {
   background: var(--brand-primary);
-  color: var(--brand-on-primary, #14141b);
+  color: var(--brand-on-primary, #fff);
 }
 .scroll-row-outer {
   padding-left: 20px;
@@ -151,7 +151,7 @@
 }
 .badge-premium { background: #8246ef; color: #fff; }
 .badge-bestseller { background: #ffe4b3; color: #ba7b00; border: 1px solid #ffd88a; }
-.badge-live { background: var(--brand-primary); color: var(--brand-on-primary, #14141b); }
+.badge-live { background: var(--brand-primary); color: var(--brand-on-primary, #fff); }
 .badge-upcoming { background: #e9db2f; color: #4a4631; }
 .badge-featured { background: #4aad65; color: #fff; }
 
@@ -415,7 +415,7 @@ select[name="gender"]:focus {
   width: 100%;
   padding: 14px 20px;
   background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-dark) 100%);
-  color: var(--brand-on-primary, #14141b);
+  color: var(--brand-on-primary, #fff);
   border: none;
   border-radius: 8px;
   font-size: 16px;
@@ -789,7 +789,7 @@ select[name="gender"]:focus {
 /* ========== Accessibility & consistency (site-wide) ========== */
 .skip-link {
   position: absolute; left: 12px; top: -60px; z-index: 100000;
-  padding: 10px 16px; border-radius: 10px; background: #14141b; color: #FCBC00;
+  padding: 10px 16px; border-radius: 10px; background: #14141b; color: #fff;
   font-weight: 700; text-decoration: none; transition: top .15s;
 }
 .skip-link:focus { top: 12px; }
@@ -797,7 +797,7 @@ select[name="gender"]:focus {
 /* Visible keyboard focus everywhere, without showing rings on mouse clicks */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
 textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
-  outline: 3px solid rgba(var(--brand-primary-rgb, 252, 188, 0), .65);
+  outline: 3px solid rgba(var(--brand-primary-rgb, 220, 38, 38), .65);
   outline-offset: 2px;
 }
 

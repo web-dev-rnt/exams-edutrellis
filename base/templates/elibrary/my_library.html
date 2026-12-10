@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}My Library | Indore Tutorials{% endblock %}
+{% block title %}My Library | EduTrellis{% endblock %}
 {% block seo_meta %}{% include "partials/seo_meta.html" with seo_title="My Library" seo_noindex=True %}{% endblock %}
 
 {% block content %}
@@ -11,7 +11,7 @@
   .lib-head p { margin: 0; color: #6b7280; }
   .lib-browse {
     display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px;
-    background: var(--brand-primary); color: #14141b; font-weight: 700; text-decoration: none;
+    background: var(--brand-primary); color: #fff; font-weight: 700; text-decoration: none;
   }
   .lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
   .lib-card {
@@ -19,7 +19,7 @@
     background: #fff; color: inherit; text-decoration: none; transition: box-shadow .2s, transform .2s;
   }
   .lib-card:hover { box-shadow: 0 12px 28px rgba(17, 24, 39, .1); transform: translateY(-2px); }
-  .lib-cover { aspect-ratio: 16 / 10; background: #fff6de; display: grid; place-items: center; overflow: hidden; }
+  .lib-cover { aspect-ratio: 16 / 10; background: #fef2f2; display: grid; place-items: center; overflow: hidden; }
   .lib-cover img { width: 100%; height: 100%; object-fit: cover; }
   .lib-cover i { font-size: 40px; color: var(--brand-primary-text); }
   .lib-body { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }

@@ -16,12 +16,12 @@ function hairBack(o) {
       return `<path d="M76 74 C72 40 96 30 120 30 C146 30 170 40 166 76 L176 196 C150 214 92 214 64 196 Z" fill="${h}"/>`;
     case 'ponytail':
       return `<path d="M150 56 C196 58 204 126 182 168 C176 180 164 184 160 176 C176 140 172 100 146 82 Z" fill="${h}"/>
-        <circle cx="156" cy="62" r="9" fill="${C.gold}"/>`;
+        <circle cx="156" cy="62" r="9" fill="${C.red}"/>`;
     case 'bun':
-      return `<circle cx="120" cy="30" r="22" fill="${h}"/><rect x="104" y="44" width="32" height="7" rx="3.5" fill="${C.gold}"/>`;
+      return `<circle cx="120" cy="30" r="22" fill="${h}"/><rect x="104" y="44" width="32" height="7" rx="3.5" fill="${C.red}"/>`;
     case 'braid':
       return `<path d="M84 70 C70 110 78 150 70 196 C80 204 92 200 96 192 C96 150 92 110 96 76 Z" fill="${h}"/>
-        <circle cx="80" cy="200" r="7" fill="${C.gold}"/>`;
+        <circle cx="80" cy="200" r="7" fill="${C.red}"/>`;
     default:
       return '';
   }
@@ -68,7 +68,7 @@ function face(o) {
     ${mouth}
     ${o.glasses ? `<g fill="none" stroke="${C.ink}" stroke-width="3"><rect x="91" y="88" width="26" height="22" rx="9"/><rect x="123" y="88" width="26" height="22" rx="9"/><path d="M117 97 Q120 94 123 97"/></g>
       <path d="M94 92 L100 92" stroke="#fff" stroke-width="2" opacity=".6" stroke-linecap="round"/>` : ''}
-    ${o.earring ? `<circle cx="80" cy="113" r="3" fill="${C.gold}"/><circle cx="160" cy="113" r="3" fill="${C.gold}"/>` : ''}`;
+    ${o.earring ? `<circle cx="80" cy="113" r="3" fill="${C.red}"/><circle cx="160" cy="113" r="3" fill="${C.red}"/>` : ''}`;
 }
 
 function torso(o) {
@@ -83,7 +83,7 @@ function torso(o) {
       <path d="M112 182 L110 214 M128 182 L130 214" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
   } else if (o.collar === 'gown') {
     collar = `<path d="M100 162 L120 196 L140 162 Z" fill="#fff"/>
-      <path d="M94 162 L120 214 L108 320 L84 320 L80 176 Z" fill="url(#gGold)"/><path d="M146 162 L120 214 L132 320 L156 320 L160 176 Z" fill="url(#gGold)"/>`;
+      <path d="M94 162 L120 214 L108 320 L84 320 L80 176 Z" fill="url(#gRed)"/><path d="M146 162 L120 214 L132 320 L156 320 L160 176 Z" fill="url(#gRed)"/>`;
   } else {
     collar = `<path d="M104 162 Q120 180 136 162" stroke="${shade}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
   }
@@ -92,7 +92,7 @@ function torso(o) {
     <path d="M36 320 C36 222 66 168 120 164 C174 168 204 222 204 320 Z" fill="${top}"/>
     <path d="M150 172 C182 186 200 230 204 320 L172 320 C176 250 168 200 150 172 Z" fill="${shade}"/>
     ${collar}
-    ${o.badge ? `<circle cx="160" cy="214" r="9" fill="${C.gold}"/><path d="M155 214 l3.5 3.5 6-7" stroke="${C.ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>` : ''}`;
+    ${o.badge ? `<circle cx="160" cy="214" r="9" fill="${C.red}"/><path d="M155 214 l3.5 3.5 6-7" stroke="${C.ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>` : ''}`;
 }
 
 function limb(d, color, w = 30) {
@@ -104,10 +104,10 @@ function book(x, y, w, h, color, opts = {}) {
   const spine = opts.spine || 'rgba(0,0,0,.18)';
   return `<g transform="rotate(${opts.rot || 0} ${x + w / 2} ${y + h / 2})">
     <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(5, h / 4)}" fill="${color}"/>
-    <rect x="${x + w * 0.06}" y="${y + h * 0.22}" width="${w * 0.9}" height="${h * 0.5}" rx="${h * 0.12}" fill="#FFFDF6"/>
+    <rect x="${x + w * 0.06}" y="${y + h * 0.22}" width="${w * 0.9}" height="${h * 0.5}" rx="${h * 0.12}" fill="#FFFBFB"/>
     <path d="M${x + w * 0.06} ${y + h * 0.36} H${x + w * 0.96} M${x + w * 0.06} ${y + h * 0.56} H${x + w * 0.96}" stroke="#E8DCC0" stroke-width="1.4"/>
     <rect x="${x}" y="${y}" width="${w * 0.07}" height="${h}" fill="${spine}"/>
-    ${opts.label ? `<rect x="${x + w * 0.62}" y="${y + h * 0.05}" width="${w * 0.2}" height="${h * 0.12}" fill="${C.gold}"/>` : ''}
+    ${opts.label ? `<rect x="${x + w * 0.62}" y="${y + h * 0.05}" width="${w * 0.2}" height="${h * 0.12}" fill="${C.red}"/>` : ''}
   </g>`;
 }
 
@@ -115,18 +115,18 @@ function book(x, y, w, h, color, opts = {}) {
 function poseBooks(o) {
   const s = SKIN[o.skin], top = o.top || C.navy;
   return limb('M64 212 Q48 272 96 280', top) + limb('M176 212 Q192 272 144 280', top) +
-    book(70, 238, 100, 22, C.ink, { rot: -5 }) + book(74, 258, 94, 22, C.gold, { rot: -2, label: true }) + book(66, 276, 106, 22, C.navyL, { rot: 3 }) +
+    book(70, 238, 100, 22, C.ink, { rot: -5 }) + book(74, 258, 94, 22, C.red, { rot: -2, label: true }) + book(66, 276, 106, 22, C.navyL, { rot: 3 }) +
     hand(78, 276, s) + hand(162, 276, s);
 }
 
 // Thinking pose: pencil at the chin, notebook in the other arm.
 function poseThink(o) {
   const s = SKIN[o.skin], top = o.top || C.navy;
-  return `<rect x="40" y="226" width="54" height="80" rx="6" fill="${C.gold}" transform="rotate(-8 67 266)"/>
+  return `<rect x="40" y="226" width="54" height="80" rx="6" fill="${C.red}" transform="rotate(-8 67 266)"/>
     <rect x="46" y="232" width="42" height="68" rx="4" fill="#fff" opacity=".35" transform="rotate(-8 67 266)"/>` +
     limb('M64 212 Q54 262 78 288', top) + hand(80, 290, s) +
     limb('M176 212 L192 278 L150 170', top, 28) +
-    `<g transform="rotate(28 150 160)"><rect x="144" y="104" width="10" height="62" rx="3" fill="${C.gold}"/><path d="M144 104 L149 90 L154 104 Z" fill="#F3D9B0"/><path d="M147.5 94 L149 90 L150.5 94 Z" fill="${C.ink}"/><rect x="144" y="160" width="10" height="8" fill="${C.coral}"/></g>` +
+    `<g transform="rotate(28 150 160)"><rect x="144" y="104" width="10" height="62" rx="3" fill="${C.red}"/><path d="M144 104 L149 90 L154 104 Z" fill="#F3D9B0"/><path d="M147.5 94 L149 90 L150.5 94 Z" fill="${C.ink}"/><rect x="144" y="160" width="10" height="8" fill="${C.coral}"/></g>` +
     hand(148, 162, s, 14);
 }
 
@@ -140,7 +140,7 @@ function poseDesk(o) {
 function poseGrad(o) {
   const s = SKIN[o.skin];
   return limb('M64 212 Q50 270 100 272', C.ink) + limb('M176 212 Q190 270 140 272', C.ink) +
-    `<g transform="rotate(-12 120 268)"><rect x="70" y="258" width="104" height="22" rx="11" fill="#FFFDF6"/><circle cx="174" cy="269" r="11" fill="#F2E7CC"/>
+    `<g transform="rotate(-12 120 268)"><rect x="70" y="258" width="104" height="22" rx="11" fill="#FFFBFB"/><circle cx="174" cy="269" r="11" fill="#F5DADA"/>
      <rect x="112" y="256" width="12" height="26" fill="${C.coral}"/><path d="M118 282 l-8 18 l8 -5 l8 5 z" fill="${C.coral}"/></g>` +
     hand(96, 274, s) + hand(146, 266, s);
 }
@@ -149,7 +149,7 @@ function poseGrad(o) {
 function poseWave(o) {
   const s = SKIN[o.skin], top = o.top || C.navy;
   return limb('M176 210 L206 190 L214 120', top, 28) + hand(214, 112, s, 14) +
-    book(46, 230, 26, 84, C.gold, { rot: -8 }) +
+    book(46, 230, 26, 84, C.red, { rot: -8 }) +
     limb('M64 212 Q50 262 76 292', top) + hand(78, 292, s);
 }
 
@@ -158,8 +158,8 @@ function gradCap(cx, y, w) {
   return `<g transform="translate(${cx - 60 * k} ${y}) scale(${k})">
     <path d="M22 28 L22 46 Q60 62 98 46 L98 28 Z" fill="${C.ink2}"/>
     <path d="M0 22 L60 0 L120 22 L60 44 Z" fill="${C.ink}"/>
-    <path d="M60 22 L104 30 L104 58" stroke="${C.gold}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-    <path d="M100 56 L104 74 L108 56 Z" fill="${C.gold}"/><circle cx="60" cy="22" r="4" fill="${C.gold}"/></g>`;
+    <path d="M60 22 L104 30 L104 58" stroke="${C.red}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M100 56 L104 74 L108 56 Z" fill="${C.red}"/><circle cx="60" cy="22" r="4" fill="${C.red}"/></g>`;
 }
 
 const POSES = { books: poseBooks, think: poseThink, desk: poseDesk, grad: poseGrad, wave: poseWave };
@@ -177,17 +177,17 @@ function student(x, y, scale, o) {
 
 /* ---------- props ---------- */
 
-function bookStack(x, y, w, colors = [C.navyL, C.gold, C.ink, C.coral]) {
+function bookStack(x, y, w, colors = [C.navyL, C.red, C.ink, C.coral]) {
   const h = w * 0.2;
   return colors.map((c, i) => book(x + (i % 2 ? w * 0.05 : -w * 0.03) , y - (i + 1) * h, w * (1 - i * 0.04), h, c, { rot: i % 2 ? 2 : -1.5, label: i === 1 })).join('');
 }
 
-function openBook(cx, cy, w, color = C.gold) {
+function openBook(cx, cy, w, color = C.red) {
   const h = w * 0.42;
   return `<g transform="translate(${cx - w / 2} ${cy - h / 2})">
     <path d="M${w / 2} ${h * 0.14} C${w * 0.34} ${-h * 0.02} ${w * 0.12} ${-h * 0.02} 0 ${h * 0.06} L0 ${h} C${w * 0.14} ${h * 0.92} ${w * 0.34} ${h * 0.92} ${w / 2} ${h * 1.06} Z" fill="${color}"/>
     <path d="M${w / 2} ${h * 0.14} C${w * 0.66} ${-h * 0.02} ${w * 0.88} ${-h * 0.02} ${w} ${h * 0.06} L${w} ${h} C${w * 0.86} ${h * 0.92} ${w * 0.66} ${h * 0.92} ${w / 2} ${h * 1.06} Z" fill="${color}"/>
-    <path d="M${w / 2} ${h * 0.08} C${w * 0.36} ${-h * 0.08} ${w * 0.14} ${-h * 0.08} ${w * 0.04} 0 L${w * 0.04} ${h * 0.9} C${w * 0.16} ${h * 0.82} ${w * 0.36} ${h * 0.84} ${w / 2} ${h * 0.98} Z" fill="#FFFDF6"/>
+    <path d="M${w / 2} ${h * 0.08} C${w * 0.36} ${-h * 0.08} ${w * 0.14} ${-h * 0.08} ${w * 0.04} 0 L${w * 0.04} ${h * 0.9} C${w * 0.16} ${h * 0.82} ${w * 0.36} ${h * 0.84} ${w / 2} ${h * 0.98} Z" fill="#FFFBFB"/>
     <path d="M${w / 2} ${h * 0.08} C${w * 0.64} ${-h * 0.08} ${w * 0.86} ${-h * 0.08} ${w * 0.96} 0 L${w * 0.96} ${h * 0.9} C${w * 0.84} ${h * 0.82} ${w * 0.64} ${h * 0.84} ${w / 2} ${h * 0.98} Z" fill="#F7EEDA"/>
     <g stroke="#E2D3B0" stroke-width="${w / 120}" stroke-linecap="round">
       ${[0.22, 0.36, 0.5, 0.64].map(t => `<path d="M${w * 0.12} ${h * t} H${w * 0.42}"/><path d="M${w * 0.58} ${h * t} H${w * 0.88}"/>`).join('')}</g>
@@ -199,7 +199,7 @@ function laptopBack(cx, bottom, w, light = false) {
   const h = w * 0.66;
   return `<g transform="translate(${cx - w / 2} ${bottom - h})">
     <rect x="0" y="0" width="${w}" height="${h}" rx="${w * 0.05}" fill="${light ? '#E9E4D8' : C.ink2}"/>
-    <rect x="${w * 0.02}" y="${w * 0.02}" width="${w * 0.96}" height="${h - w * 0.04}" rx="${w * 0.04}" fill="${light ? '#F4F0E6' : C.ink3}" opacity=".5"/>
+    <rect x="${w * 0.02}" y="${w * 0.02}" width="${w * 0.96}" height="${h - w * 0.04}" rx="${w * 0.04}" fill="${light ? '#F4ECEC' : C.ink3}" opacity=".5"/>
     ${emblem(w / 2 - h * 0.3 * EMBLEM_W / 2, h * 0.35, h * 0.3, !light)}
   </g>`;
 }
@@ -209,11 +209,11 @@ function laptopFront(cx, bottom, w) {
   const h = w * 0.62;
   return `<g transform="translate(${cx - w / 2} ${bottom - h})">
     <rect x="${w * 0.06}" y="0" width="${w * 0.88}" height="${h * 0.86}" rx="${w * 0.03}" fill="${C.ink}"/>
-    <rect x="${w * 0.09}" y="${h * 0.05}" width="${w * 0.82}" height="${h * 0.72}" rx="${w * 0.015}" fill="#FFFCF5"/>
-    <rect x="${w * 0.09}" y="${h * 0.05}" width="${w * 0.82}" height="${h * 0.12}" fill="${C.gold}"/>
-    <circle cx="${w * 0.5}" cy="${h * 0.43}" r="${h * 0.14}" fill="${C.ink}"/><path d="M${w * 0.485} ${h * 0.36} L${w * 0.54} ${h * 0.43} L${w * 0.485} ${h * 0.5} Z" fill="${C.gold}"/>
+    <rect x="${w * 0.09}" y="${h * 0.05}" width="${w * 0.82}" height="${h * 0.72}" rx="${w * 0.015}" fill="#FFFAFA"/>
+    <rect x="${w * 0.09}" y="${h * 0.05}" width="${w * 0.82}" height="${h * 0.12}" fill="${C.red}"/>
+    <circle cx="${w * 0.5}" cy="${h * 0.43}" r="${h * 0.14}" fill="${C.ink}"/><path d="M${w * 0.485} ${h * 0.36} L${w * 0.54} ${h * 0.43} L${w * 0.485} ${h * 0.5} Z" fill="${C.red}"/>
     <rect x="${w * 0.16}" y="${h * 0.64}" width="${w * 0.68}" height="${h * 0.035}" rx="${h * 0.02}" fill="#EADFC4"/>
-    <rect x="${w * 0.16}" y="${h * 0.64}" width="${w * 0.4}" height="${h * 0.035}" rx="${h * 0.02}" fill="${C.gold}"/>
+    <rect x="${w * 0.16}" y="${h * 0.64}" width="${w * 0.4}" height="${h * 0.035}" rx="${h * 0.02}" fill="${C.red}"/>
     <path d="M0 ${h * 0.86} H${w} L${w * 0.96} ${h} H${w * 0.04} Z" fill="#C9C2B3"/>
     <rect x="${w * 0.42}" y="${h * 0.86}" width="${w * 0.16}" height="${h * 0.04}" rx="${h * 0.02}" fill="#A8A08F"/>
   </g>`;
@@ -225,9 +225,9 @@ function deskLamp(x, bottom, h, glow = true) {
     ${glow ? `<path d="M118 70 L20 210 L210 210 Z" fill="url(#gGlow)" opacity=".7"/>` : ''}
     <ellipse cx="60" cy="196" rx="38" ry="8" fill="${C.ink}"/>
     <path d="M60 192 L44 110 L118 54" stroke="${C.ink}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="44" cy="110" r="8" fill="${C.gold}"/>
-    <path d="M96 30 L150 52 L132 92 L78 70 Z" fill="${C.gold}" transform="rotate(8 114 60)"/>
-    <ellipse cx="128" cy="86" rx="12" ry="7" fill="#FFF3C4" transform="rotate(28 128 86)"/>
+    <circle cx="44" cy="110" r="8" fill="${C.red}"/>
+    <path d="M96 30 L150 52 L132 92 L78 70 Z" fill="${C.red}" transform="rotate(8 114 60)"/>
+    <ellipse cx="128" cy="86" rx="12" ry="7" fill="#FFE3E3" transform="rotate(28 128 86)"/>
   </g>`;
 }
 
@@ -238,7 +238,7 @@ function plant(x, bottom, h) {
     <path d="M62 100 C70 60 96 30 116 26 C110 60 90 88 62 100 Z" fill="${C.greenD}"/>
     <path d="M58 104 C40 92 10 88 0 66 C30 64 50 80 58 104 Z" fill="${C.greenD}"/>
     <path d="M62 104 C80 94 110 96 124 80 C100 70 74 82 62 104 Z" fill="${C.green}"/>
-    <path d="M30 100 H94 L86 160 H38 Z" fill="${C.white}"/><path d="M30 100 H94 L92 116 H32 Z" fill="${C.gold}"/>
+    <path d="M30 100 H94 L86 160 H38 Z" fill="${C.white}"/><path d="M30 100 H94 L92 116 H32 Z" fill="${C.red}"/>
   </g>`;
 }
 
@@ -247,16 +247,16 @@ function mug(x, bottom, h) {
   return `<g transform="translate(${x} ${bottom - h}) scale(${k})">
     <path d="M14 0 C8 -12 22 -18 16 -30 M30 0 C24 -12 38 -18 32 -30" stroke="#C9BFA8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
     <path d="M56 22 C76 22 76 54 54 54" stroke="${C.ink}" stroke-width="7" fill="none"/>
-    <rect x="0" y="8" width="60" height="72" rx="10" fill="${C.ink}"/><rect x="0" y="34" width="60" height="12" fill="${C.gold}"/>
+    <rect x="0" y="8" width="60" height="72" rx="10" fill="${C.ink}"/><rect x="0" y="34" width="60" height="12" fill="${C.red}"/>
   </g>`;
 }
 
-function sparkle(x, y, r, color = C.gold) {
+function sparkle(x, y, r, color = C.red) {
   return `<path d="M${x} ${y - r} C${x + r * 0.16} ${y - r * 0.16} ${x + r * 0.16} ${y - r * 0.16} ${x + r} ${y} C${x + r * 0.16} ${y + r * 0.16} ${x + r * 0.16} ${y + r * 0.16} ${x} ${y + r} C${x - r * 0.16} ${y + r * 0.16} ${x - r * 0.16} ${y + r * 0.16} ${x - r} ${y} C${x - r * 0.16} ${y - r * 0.16} ${x - r * 0.16} ${y - r * 0.16} ${x} ${y - r} Z" fill="${color}"/>`;
 }
 
-// Echo of the emblem: concentric gold arcs used as background ornament.
-function rings(cx, cy, r, n = 4, color = C.gold, opacity = 0.35, sw = 3) {
+// Echo of the emblem: concentric red arcs used as background ornament.
+function rings(cx, cy, r, n = 4, color = C.red, opacity = 0.35, sw = 3) {
   let out = '';
   for (let i = 0; i < n; i++) {
     const rr = r * (1 - i * 0.2);
@@ -294,12 +294,12 @@ function infoCard(x, y, w, h, iconName, title, sub, opts = {}) {
   const dark = opts.dark;
   return `<g filter="url(#fShadow)">
     <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${dark ? C.ink : '#FFFFFF'}"/>
-    <circle cx="${x + h * 0.5}" cy="${y + h / 2}" r="${d / 2}" fill="${opts.iconBg || C.gold}"/>
-    ${icon(iconName, x + h * 0.5, y + h / 2, d * 0.5, opts.iconColor || C.ink)}
+    <circle cx="${x + h * 0.5}" cy="${y + h / 2}" r="${d / 2}" fill="${opts.iconBg || C.red}"/>
+    ${icon(iconName, x + h * 0.5, y + h / 2, d * 0.5, opts.iconColor || (opts.iconBg ? C.ink : '#fff'))}
     <text x="${x + h * 0.95}" y="${y + h * 0.47}" font-family="${SANS}" font-weight="800" font-size="${h * 0.26}" fill="${dark ? '#fff' : C.ink}">${title}</text>
     <text x="${x + h * 0.95}" y="${y + h * 0.76}" font-family="${SANS}" font-weight="600" font-size="${h * 0.19}" fill="${dark ? '#BDBDC9' : C.mute}">${sub}</text>
-    ${opts.bar ? `<rect x="${x + h * 0.95}" y="${y + h * 0.84}" width="${w - h * 1.25}" height="${h * 0.05}" rx="${h * 0.025}" fill="${dark ? '#3A3A48' : '#F1E9D6'}"/>
-      <rect x="${x + h * 0.95}" y="${y + h * 0.84}" width="${(w - h * 1.25) * opts.bar}" height="${h * 0.05}" rx="${h * 0.025}" fill="${C.gold}"/>` : ''}
+    ${opts.bar ? `<rect x="${x + h * 0.95}" y="${y + h * 0.84}" width="${w - h * 1.25}" height="${h * 0.05}" rx="${h * 0.025}" fill="${dark ? '#3A3A48' : '#F5E3E3'}"/>
+      <rect x="${x + h * 0.95}" y="${y + h * 0.84}" width="${(w - h * 1.25) * opts.bar}" height="${h * 0.05}" rx="${h * 0.025}" fill="${C.red}"/>` : ''}
   </g>`;
 }
 
@@ -311,8 +311,8 @@ function pill(x, y, h, iconName, text, opts = {}) {
   const bg = opts.bg || C.ink, fg = opts.fg || '#fff';
   return `<g ${opts.shadow === false ? '' : 'filter="url(#fShadowS)"'}>
     <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${bg}" ${opts.stroke ? `stroke="${opts.stroke}" stroke-width="2"` : ''}/>
-    <circle cx="${x + h / 2}" cy="${y + h / 2}" r="${h * 0.36}" fill="${opts.iconBg || C.gold}"/>
-    ${icon(iconName, x + h / 2, y + h / 2, h * 0.4, opts.iconColor || C.ink)}
+    <circle cx="${x + h / 2}" cy="${y + h / 2}" r="${h * 0.36}" fill="${opts.iconBg || C.red}"/>
+    ${icon(iconName, x + h / 2, y + h / 2, h * 0.4, opts.iconColor || (opts.iconBg ? C.ink : '#fff'))}
     <text x="${x + h * 1.02}" y="${y + h * 0.64}" font-family="${SANS}" font-weight="700" font-size="${fs}" fill="${fg}">${text}</text>
   </g>`;
 }
@@ -321,5 +321,5 @@ function formulaChip(x, y, text, size = 26, rot = 0, dark = false) {
   const w = textW(text, size, SERIF, 700) + size * 1.2, h = size * 1.7;
   return `<g transform="rotate(${rot} ${x + w / 2} ${y + h / 2})" filter="url(#fShadowS)">
     <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h * 0.3}" fill="${dark ? C.ink2 : '#fff'}"/>
-    <text x="${x + w / 2}" y="${y + h * 0.66}" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-weight="700" font-size="${size}" fill="${dark ? C.goldL : C.ink}">${text}</text></g>`;
+    <text x="${x + w / 2}" y="${y + h * 0.66}" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-weight="700" font-size="${size}" fill="${dark ? C.redL : C.ink}">${text}</text></g>`;
 }

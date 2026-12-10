@@ -165,14 +165,14 @@
                 </span>
             </a>
         {% else %}
-            <a href="https://wa.me/917489699909?text=Hello"
+            <a href="{{ site_contact.whatsapp_url }}"
                class="navbar-phone-link" 
                target="_blank" 
                rel="noopener noreferrer">
                 <i class="fab fa-whatsapp"></i>
                 <span class="navbar-phone-text">
-                    7489699909<br>
-                    <span style="font-size: 12px;">(10 AM to 8 PM)</span>
+                    {{ site_contact.phone }}<br>
+                    <span style="font-size: 12px;">({{ site_contact.hours }})</span>
                 </span>
             </a>
         {% endif %}
@@ -210,9 +210,9 @@
     <div class="mnav-head">
         <a href="{% url 'home' %}" class="mnav-logo">
             {% if navbar_settings and navbar_settings.logo %}
-                <img src="{{ navbar_settings.logo.url }}" alt="Indore Tutorials">
+                <img src="{{ navbar_settings.logo.url }}" alt="EduTrellis">
             {% else %}
-                <img src="{% static 'img/mainlogo.png' %}" alt="Indore Tutorials">
+                <img src="{% static 'img/mainlogo.png' %}" alt="EduTrellis">
             {% endif %}
         </a>
         <button class="mnav-close" id="navbarMobileClose" type="button" aria-label="Close menu">
@@ -315,9 +315,9 @@
                 <span><strong>{{ navbar_settings.contact_number }}</strong><small>Chat with us {{ navbar_settings.contact_hours }}</small></span>
             </a>
         {% else %}
-            <a href="https://wa.me/917489699909?text=Hello" class="mnav-contact" target="_blank" rel="noopener noreferrer">
+            <a href="{{ site_contact.whatsapp_url }}" class="mnav-contact" target="_blank" rel="noopener noreferrer">
                 <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                <span><strong>7489699909</strong><small>Chat with us (10 AM to 8 PM)</small></span>
+                <span><strong>{{ site_contact.phone }}</strong><small>Chat with us ({{ site_contact.hours }})</small></span>
             </a>
         {% endif %}
         {% if user.is_authenticated %}
@@ -825,11 +825,29 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Sticky navbar
+    // Sticky navbar. On phones the search row hides while scrolling down and returns on scroll up.
+    const navbarEl = document.querySelector('.main-navbar');
+    const navSearchInput = document.getElementById('navbarSearchInput');
+    const phoneNav = window.matchMedia('(max-width: 768px)');
+    let lastScrollY = window.scrollY;
+    const syncNavHeight = () => {
+        if (navbarEl) document.documentElement.style.setProperty('--mobile-nav-h', navbarEl.offsetHeight + 'px');
+    };
     window.addEventListener('scroll', () => {
-        const navbar = document.querySelector('.main-navbar');
-        navbar?.classList.toggle('scrolled', window.scrollY > 50);
-    });
+        if (!navbarEl) return;
+        const y = window.scrollY;
+        navbarEl.classList.toggle('scrolled', y > 50);
+        if (phoneNav.matches && Math.abs(y - lastScrollY) > 6) {
+            const searching = document.activeElement === navSearchInput;
+            navbarEl.classList.toggle('nav-search-hidden', y > lastScrollY && y > 120 && !searching);
+            lastScrollY = y;
+        }
+    }, { passive: true });
+    if (navbarEl) {
+        navbarEl.addEventListener('transitionend', syncNavHeight);
+        if (window.ResizeObserver) new ResizeObserver(syncNavHeight).observe(navbarEl);
+        syncNavHeight();
+    }
 });
 </script>
 

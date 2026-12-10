@@ -9,20 +9,20 @@ class Command(BaseCommand):
         # Create default About Us section
         about_us, created = AboutUsSection.objects.get_or_create(
             defaults={
-                'company_name': 'Indore Tutorials',
-                'heading': 'About Indore Tutorials',
-                'description': '''India's fastest-growing one-stop exam prep platform (Trusted by over 4 crore users!).
-We empower exam aspirants with affordable online live classes, mock tests, e-books, and personalized learning journeys across 1,600+ national and state exams. Maximize your success with best-in-class technology, analytics, and top educators!''',
-                'address': '8th Floor, DLF Cyber City, Tower A, Phase III, Gurugram - 122002, India',
-                'email': 'indoretutorial1857@gmail.com',
-                'phone': '7489699909',
-                'phone_hours': '(10 AM to 7 PM)',
+                'company_name': 'EduTrellis',
+                'heading': 'About EduTrellis',
+                'description': '''EduTrellis is an online test series platform that has trained 10,000+ students.
+We help exam aspirants practise with exam-pattern mock tests, previous year papers and chapter-wise tests for school boards and competitive exams, with instant results, detailed solutions and performance analysis.''',
+                'address': 'P-109, Prembagh, Shahpur, Chinhat, Lucknow, Uttar Pradesh 226028',
+                'email': 'support@edutrellis.in',
+                'phone': '9194130645',
+                'phone_hours': '(Mon to Fri, 10 AM to 7 PM)',
                 'facebook_url': '',
                 'twitter_url': '',
                 'linkedin_url': '',
                 'instagram_url': '',
                 'telegram_url': '',
-                'map_embed_url': 'https://www.google.com/maps?q=DLF+Cyber+City+Tower+A+Phase+III+Gurugram+Haryana+122002&output=embed',
+                'map_embed_url': 'https://www.google.com/maps?q=P-109+Prembagh+Shahpur+Chinhat+Lucknow+Uttar+Pradesh+226028&output=embed',
             }
         )
         
@@ -30,8 +30,8 @@ We empower exam aspirants with affordable online live classes, mock tests, e-boo
         why_choose_items = [
             {
                 'icon_class': 'fa fa-user-circle',
-                'title': 'Trusted by 4+ crore learners',
-                'description': 'Trusted by <b>4+ crore learners</b> and 10,000+ institutions',
+                'title': 'Trusted by 10,000+ students',
+                'description': 'Trusted by <b>10,000+ students</b> preparing for board and competitive exams',
                 'order': 1
             },
             {

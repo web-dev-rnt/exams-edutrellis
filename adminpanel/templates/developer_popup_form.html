@@ -64,7 +64,7 @@
     border-radius: 50%;
     object-fit: cover;
     border: 4px solid #fde8ec;
-    box-shadow: 0 4px 16px rgba(252, 188, 0, 0.2);
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.2);
 }
 
 /* Responsive */
@@ -100,7 +100,7 @@
             <div class="form-layout">
                 <!-- Main Column -->
                 <div class="form-main-column">
-                    <h3 style="margin-bottom: 16px; color: #8A5E00;">Profile Information</h3>
+                    <h3 style="margin-bottom: 16px; color: #991B1B;">Profile Information</h3>
                     
                     <div class="form-row">
                         <div class="form-col-half">
@@ -146,7 +146,7 @@
                         {% endif %}
                     </div>
 
-                    <h3 style="margin: 24px 0 16px; color: #8A5E00;">Service Message</h3>
+                    <h3 style="margin: 24px 0 16px; color: #991B1B;">Service Message</h3>
 
                     <div class="form-group">
                         <label for="{{ form.message_title.id_for_label }}">Message Title*</label>
@@ -174,7 +174,7 @@
                         {% endif %}
                     </div>
 
-                    <h3 style="margin: 24px 0 16px; color: #8A5E00;">Contact Information</h3>
+                    <h3 style="margin: 24px 0 16px; color: #991B1B;">Contact Information</h3>
 
                     <div class="form-row">
                         <div class="form-col-half">
@@ -195,7 +195,7 @@
                             <div class="form-group">
                                 <label for="{{ form.whatsapp_number.id_for_label }}">WhatsApp Number*</label>
                                 {{ form.whatsapp_number }}
-                                <div class="help-text">With country code (e.g., 917905817391)</div>
+                                <div class="help-text">With country code (e.g., 919194130645)</div>
                                 {% if form.whatsapp_number.errors %}
                                     <ul class="errorlist">
                                         {% for error in form.whatsapp_number.errors %}
@@ -254,7 +254,7 @@
 
                 <!-- Sidebar Column -->
                 <div class="form-sidebar-column">
-                    <h3 style="margin-bottom: 16px; color: #8A5E00;">Display Settings</h3>
+                    <h3 style="margin-bottom: 16px; color: #991B1B;">Display Settings</h3>
                     
                     <div class="form-group">
                         <label for="{{ form.profile_image.id_for_label }}">Profile Image</label>

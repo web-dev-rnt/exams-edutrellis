@@ -15,13 +15,13 @@
 
   {% get_theme_settings as theme %}
   <!-- PWA Meta Tags -->
-  <meta name="theme-color" content="{{ theme.primary_color|default:"#FCBC00" }}">
+  <meta name="theme-color" content="{{ theme.primary_color|default:"#DC2626" }}">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Indore Tutorials">
-  <meta name="application-name" content="Indore Tutorials">
-  <meta name="msapplication-TileColor" content="{{ theme.primary_color|default:"#FCBC00" }}">
+  <meta name="apple-mobile-web-app-title" content="EduTrellis">
+  <meta name="application-name" content="EduTrellis">
+  <meta name="msapplication-TileColor" content="{{ theme.primary_color|default:"#DC2626" }}">
   <meta name="msapplication-tap-highlight" content="no">
   <meta name="msapplication-TileImage" content="{% static 'img/icon-192.png' %}">
   
@@ -92,7 +92,7 @@
     {% endblock footer %}
 
   <!-- PWA Install Button (shown dynamically on supported browsers) -->
-  <button id="pwa-install-btn" aria-label="Install Indore Tutorials App">
+  <button id="pwa-install-btn" aria-label="Install EduTrellis App">
     <i class="fa fa-download"></i>
     <span>Install App</span>
   </button>
@@ -100,7 +100,7 @@
   <!-- iOS Install Banner (shown on iOS devices) -->
   <div class="ios-install-banner" id="ios-install-banner">
     <div class="ios-install-content">
-      <h3>📱 Install Indore Tutorials</h3>
+      <h3>📱 Install EduTrellis</h3>
       <p>Tap <i class="fa fa-share"></i> then "Add to Home Screen"</p>
     </div>
     <button class="ios-install-close" id="ios-install-close" aria-label="Close banner">×</button>

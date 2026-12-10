@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ bundle.title }} | Course Bundle | Indore Tutorials</title>
+    <title>{{ bundle.title }} | Course Bundle | EduTrellis</title>
     {% include "partials/seo_meta.html" with seo_title=bundle.title seo_description=bundle.short_description|default:bundle.description seo_image=bundle.thumbnail %}
     {% course_jsonld bundle.title bundle.description bundle.thumbnail bundle.bundle_price bundle.currency bundle.is_free %}
     
@@ -39,7 +39,7 @@
             left: 16px;
             z-index: 1000;
             background: #ffffff;
-            border: 2px solid rgba(252, 188, 0, 0.45);
+            border: 2px solid rgba(220, 38, 38, 0.45);
             border-radius: 10px;
             padding: 10px 20px;
             display: flex;
@@ -440,13 +440,13 @@
             align-items: flex-start;
             gap: 10px;
             padding: 12px;
-            background: rgba(252, 188, 0, 0.08);
+            background: rgba(220, 38, 38, 0.08);
             border-radius: 10px;
             transition: all 0.3s ease;
         }
 
         .feature-item:hover {
-            background: rgba(252, 188, 0, 0.16);
+            background: rgba(220, 38, 38, 0.16);
             transform: translateX(3px);
         }
 

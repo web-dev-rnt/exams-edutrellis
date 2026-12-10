@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}{{ category.name }} Courses, Test Series & E-Books | Indore Tutorials{% endblock %}
+{% block title %}{{ category.name }} Courses, Test Series & E-Books | EduTrellis{% endblock %}
 {% block seo_meta %}{% include "partials/seo_meta.html" with seo_title=category.name seo_description=category.description %}{% endblock %}
 
 {% block content %}
@@ -117,7 +117,7 @@
     
     .section-count {
         background: var(--brand-primary);
-        color: var(--brand-on-primary, #14141b);
+        color: var(--brand-on-primary, #fff);
         padding: 4px 12px;
         border-radius: 12px;
         font-size: 14px;
@@ -240,7 +240,7 @@
         display: inline-block;
         margin-top: 20px;
         background: var(--brand-primary);
-        color: var(--brand-on-primary, #14141b);
+        color: var(--brand-on-primary, #fff);
         text-decoration: none;
         border-radius: 20px;
         padding: 11px 32px;
@@ -253,7 +253,7 @@
     
     .back-btn:hover {
         background: var(--brand-primary-dark);
-        color: var(--brand-on-primary, #14141b);
+        color: var(--brand-on-primary, #fff);
         text-decoration: none;
         box-shadow: 0 4px 16px rgba(var(--brand-primary-rgb), 0.208);
     }

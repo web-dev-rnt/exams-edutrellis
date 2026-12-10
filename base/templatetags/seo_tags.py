@@ -8,10 +8,12 @@ from django.utils.html import strip_tags
 from django.utils.safestring import mark_safe
 
 from adminpanel.context_processors import (
+    SITE_CEO_EMAIL,
     SITE_EMAIL,
     SITE_NAME,
     SITE_PHONE,
     SITE_POSTAL_ADDRESS,
+    SITE_SUPPORT_HOURS_SPEC,
     SEO_DEFAULT_DESCRIPTION,
 )
 
@@ -53,14 +55,24 @@ def _organization(footer_settings=None):
         "email": SITE_EMAIL,
         "telephone": f"+91-{SITE_PHONE}",
         "address": {"@type": "PostalAddress", **SITE_POSTAL_ADDRESS},
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": f"+91-{SITE_PHONE}",
-            "email": SITE_EMAIL,
-            "contactType": "customer support",
-            "areaServed": "IN",
-            "availableLanguage": ["English", "Hindi"],
-        },
+        "contactPoint": [
+            {
+                "@type": "ContactPoint",
+                "telephone": f"+91-{SITE_PHONE}",
+                "email": SITE_EMAIL,
+                "contactType": "customer support",
+                "areaServed": "IN",
+                "availableLanguage": ["English", "Hindi"],
+                "hoursAvailable": SITE_SUPPORT_HOURS_SPEC,
+            },
+            {
+                "@type": "ContactPoint",
+                "email": SITE_CEO_EMAIL,
+                "contactType": "management",
+                "areaServed": "IN",
+            },
+        ],
+        "knowsAbout": ["Online test series", "Mock tests", "Board exam preparation", "Competitive exam preparation"],
     }
     if same_as:
         org["sameAs"] = same_as

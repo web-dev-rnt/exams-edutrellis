@@ -1,5 +1,5 @@
 """
-Django settings for the Indore Tutorials project (Django 5.2+ ready).
+Django settings for the EduTrellis project (Django 5.2+ ready).
 Optimized for performance, caching, security, and Core Web Vitals.
 """
 
@@ -168,7 +168,7 @@ else:
     CACHES = {
         "default": {
             "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
-            "LOCATION": "indore-tutorials-cache",
+            "LOCATION": "edutrellis-cache",
             "TIMEOUT": 300,
             "OPTIONS": {"MAX_ENTRIES": 1000},
         }
@@ -288,14 +288,14 @@ CSRF_USE_SESSIONS = False
 # SEO
 # Canonical public origin used for canonical links, Open Graph URLs and the sitemap.
 # --------------------
-SITE_URL = os.environ.get("SITE_URL", "https://www.indoretutorials.online").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://exams.edutrellis.in").rstrip("/")
 
 # --------------------
 # PWA SETTINGS
 # --------------------
-PWA_APP_NAME = 'Indore Tutorials'
-PWA_APP_DESCRIPTION = 'Online live classes, video courses, test series and e-library by Indore Tutorials'
-PWA_APP_THEME_COLOR = '#c7212f'
+PWA_APP_NAME = 'EduTrellis'
+PWA_APP_DESCRIPTION = 'Online test series and mock tests for board and competitive exams by EduTrellis'
+PWA_APP_THEME_COLOR = '#DC2626'
 PWA_APP_BACKGROUND_COLOR = '#ffffff'
 PWA_APP_DISPLAY = 'standalone'
 PWA_APP_SCOPE = '/'

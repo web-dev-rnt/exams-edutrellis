@@ -12,23 +12,29 @@
 
     <div class="footer-inner">
         <div class="footer-brand">
-            <a href="/" class="footer-logo-link" aria-label="Indore Tutorials home">
+            <a href="/" class="footer-logo-link" aria-label="EduTrellis home">
                 {% if footer_settings.logo %}
-                    <img loading="lazy" decoding="async" src="{{ footer_settings.logo.url }}" alt="Indore Tutorials logo" class="footer-logo-img">
+                    <img loading="lazy" decoding="async" src="{{ footer_settings.logo.url }}" alt="EduTrellis logo" class="footer-logo-img">
                 {% else %}
-                    <img loading="lazy" decoding="async" src="{% static 'img/footerlogo.png' %}" alt="Indore Tutorials logo" class="footer-logo-img">
+                    <img loading="lazy" decoding="async" src="{% static 'img/footerlogo.png' %}" alt="EduTrellis logo" class="footer-logo-img">
                 {% endif %}
             </a>
-            <p class="footer-tagline">Exam-pattern mock tests for school boards and competitive exams, with instant results and detailed solutions.</p>
+            <p class="footer-tagline">Exam-pattern online test series for school boards and competitive exams, with instant results and detailed solutions. {{ site_contact.students_trained }} students trained.</p>
 
             <ul class="footer-contact">
                 <li>
                     <span class="footer-contact__icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
-                    <a href="mailto:{{ footer_settings.email }}">{{ footer_settings.email }}</a>
+                    <span>
+                        <a href="mailto:{{ footer_settings.email|default:site_contact.email }}">{{ footer_settings.email|default:site_contact.email }}</a><br>
+                        <a href="mailto:{{ site_contact.ceo_email }}">{{ site_contact.ceo_email }}</a>
+                    </span>
                 </li>
                 <li>
                     <span class="footer-contact__icon"><i class="fas fa-phone" aria-hidden="true"></i></span>
-                    <a href="tel:+91{{ site_contact.phone }}">{{ site_contact.phone_display }}</a>
+                    <span>
+                        <a href="tel:+91{{ site_contact.phone }}">{{ site_contact.phone_display }}</a><br>
+                        <small>Support: {{ site_contact.hours }}</small>
+                    </span>
                 </li>
                 <li>
                     <span class="footer-contact__icon"><i class="fas fa-location-dot" aria-hidden="true"></i></span>
@@ -64,7 +70,7 @@
     <div class="footer-app">
         <div class="footer-app__text">
             <span class="footer-app__icon"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i></span>
-            <span><strong>Get the Indore Tutorials app</strong> Take tests faster from your home screen.</span>
+            <span><strong>Get the EduTrellis app</strong> Take tests faster from your home screen.</span>
         </div>
         <button id="footer-install-pwa-btn" class="footer-install-btn" type="button">
             <i class="fa fa-download" aria-hidden="true"></i>
@@ -91,7 +97,7 @@
     --footer-line: rgba(255, 255, 255, 0.08);
     --footer-text: #c3c6d0;
     --footer-muted: #8a8f9c;
-    --footer-accent: var(--brand-primary, #FCBC00);
+    --footer-accent: var(--brand-primary, #DC2626);
     background: var(--footer-bg);
     color: var(--footer-text);
     font-family: var(--font-sans);
@@ -111,9 +117,9 @@
     display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap;
     padding: 22px 28px;
     border-radius: 18px;
-    background: linear-gradient(120deg, var(--footer-accent), var(--brand-primary-dark, #cf9a00));
-    color: var(--brand-on-primary, #14141b);
-    box-shadow: 0 18px 40px rgba(var(--brand-primary-rgb, 252, 188, 0), 0.28);
+    background: linear-gradient(120deg, var(--footer-accent), var(--brand-primary-dark, #b41f1f));
+    color: var(--brand-on-primary, #fff);
+    box-shadow: 0 18px 40px rgba(var(--brand-primary-rgb, 220, 38, 38), 0.28);
 }
 .footer-cta__text strong { display: block; font-size: clamp(18px, 2vw, 22px); font-weight: 800; }
 .footer-cta__text span { font-size: 15px; font-weight: 500; opacity: 0.85; }
@@ -142,11 +148,12 @@
 .footer-contact__icon {
     flex: 0 0 32px; height: 32px; border-radius: 9px;
     display: grid; place-items: center;
-    background: rgba(var(--brand-primary-rgb, 252, 188, 0), 0.12); color: var(--footer-accent); font-size: 13px;
+    background: rgba(var(--brand-primary-rgb, 220, 38, 38), 0.12); color: var(--footer-accent); font-size: 13px;
 }
 .footer-contact address { font-style: normal; max-width: 300px; }
 .footer-contact a { color: #e8e9ee; text-decoration: none; line-height: 1.5; padding-top: 5px; display: inline-block; word-break: break-word; }
 .footer-contact a:hover { color: var(--footer-accent); }
+.footer-contact small { display: inline-block; color: #a9abb8; font-size: 12.5px; line-height: 1.4; }
 
 .footer-social-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .footer-social-row:empty { display: none; }
@@ -157,7 +164,7 @@
     color: #e8e9ee; text-decoration: none; font-size: 16px;
     transition: background .2s ease, color .2s ease, transform .2s ease;
 }
-.footer-social:hover { background: var(--footer-accent); color: var(--brand-on-primary, #14141b); transform: translateY(-2px); }
+.footer-social:hover { background: var(--footer-accent); color: var(--brand-on-primary, #fff); transform: translateY(-2px); }
 
 .footer-links { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 24px; }
 .footer-links-col { display: flex; flex-direction: column; min-width: 0; }
@@ -188,16 +195,16 @@
 .footer-app__text strong { color: #fff; margin-right: 6px; }
 .footer-app__icon {
     flex: 0 0 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
-    background: rgba(var(--brand-primary-rgb, 252, 188, 0), 0.12); color: var(--footer-accent); font-size: 18px;
+    background: rgba(var(--brand-primary-rgb, 220, 38, 38), 0.12); color: var(--footer-accent); font-size: 18px;
 }
 .footer-install-btn {
     display: flex; align-items: center; gap: 8px;
     padding: 10px 20px; border-radius: 999px; border: 0; cursor: pointer;
-    background: var(--footer-accent); color: var(--brand-on-primary, #14141b);
+    background: var(--footer-accent); color: var(--brand-on-primary, #fff);
     font: 700 14px/1 var(--font-sans);
     transition: background .2s ease, transform .2s ease;
 }
-.footer-install-btn:hover { background: var(--brand-primary-dark, #cf9a00); transform: translateY(-2px); }
+.footer-install-btn:hover { background: var(--brand-primary-dark, #b41f1f); transform: translateY(-2px); }
 
 .footer-legal {
     max-width: 1192px;
@@ -364,7 +371,7 @@
       
       // Show success message
       setTimeout(function() {
-        alert('🎉 App installed successfully! You can now access Indore Tutorials from your home screen.');
+        alert('🎉 App installed successfully! You can now access EduTrellis from your home screen.');
       }, 500);
     });
     

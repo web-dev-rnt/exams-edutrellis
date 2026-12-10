@@ -135,9 +135,9 @@ def manifest(request):
     theme_color = ThemeSettings.get_solo().primary_color
 
     manifest_data = {
-        "name": "Indore Tutorials - Complete Learning Platform",
-        "short_name": "Indore Tutorials",
-        "description": "Prepare smarter with Indore Tutorials: live online classes, video courses, mock test series, previous year papers and e-books.",
+        "name": "EduTrellis - Online Test Series & Mock Tests",
+        "short_name": "EduTrellis",
+        "description": "Online test series by EduTrellis: exam-pattern mock tests, previous year papers and instant analysis for board and competitive exams.",
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
@@ -2190,7 +2190,7 @@ def forgot_password_request(request):
     email_message = f"""
 Hello {user.first_name or user.email},
 
-You have requested to reset your Indore Tutorials password.
+You have requested to reset your EduTrellis password.
 
 Your OTP code is: {otp_code}
 
@@ -2199,7 +2199,7 @@ This OTP is valid for 10 minutes. Never share it with anyone.
 If you did not request this password reset, please ignore this email.
 
 Best regards,
-Indore Tutorials Support
+EduTrellis Support
     """.strip()
 
     try:
@@ -2213,7 +2213,7 @@ Indore Tutorials Support
             use_ssl=smtp_config.email_use_ssl,
         )
         sent = send_mail(
-            subject='Your Indore Tutorials password reset code',
+            subject='Your EduTrellis password reset code',
             message=email_message,
             from_email=smtp_config.default_from_email,
             recipient_list=[user.email],

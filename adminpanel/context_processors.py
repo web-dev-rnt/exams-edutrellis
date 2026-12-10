@@ -6,37 +6,51 @@ from django.core.cache import cache
 from django.templatetags.static import static
 
 # ── Site-wide contact constants ──────────────────────────────────────────────
-SITE_EMAIL = "indoretutorial1857@gmail.com"
-SITE_PHONE = "7489699909"
-SITE_PHONE_DISPLAY = "+91 74896 99909"
-SITE_WHATSAPP_NUMBER = "917489699909"  # country code + number, no +
+SITE_EMAIL = "support@edutrellis.in"  # customer support
+SITE_CEO_EMAIL = "ceo@edutrellis.in"  # escalations / partnerships
+SITE_PHONE = "9194130645"
+SITE_PHONE_DISPLAY = "+91 91941 30645"
+SITE_WHATSAPP_NUMBER = "919194130645"  # country code + number, no +
 SITE_WHATSAPP_URL = (
     f"https://wa.me/{SITE_WHATSAPP_NUMBER}"
-    "?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Indore%20Tutorials%20courses"
+    "?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20EduTrellis%20test%20series"
 )
-SITE_ADDRESS = "8th Floor, DLF Cyber City, Tower A, Phase III, Gurugram - 122002, India"
-SITE_MAPS_URL = "https://maps.google.com/?q=DLF+Cyber+City+Tower+A+Phase+III+Gurugram+Haryana+122002"
+SITE_SUPPORT_HOURS = "Mon to Fri, 10 AM to 7 PM"
+# schema.org OpeningHoursSpecification for the support line.
+SITE_SUPPORT_HOURS_SPEC = {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "10:00",
+    "closes": "19:00",
+}
+SITE_ADDRESS = "P-109, Prembagh, Shahpur, Chinhat, Lucknow, Uttar Pradesh 226028"
+SITE_MAPS_URL = "https://maps.google.com/?q=P-109+Prembagh+Shahpur+Chinhat+Lucknow+Uttar+Pradesh+226028"
+SITE_MAP_EMBED_URL = (
+    "https://www.google.com/maps?q=P-109+Prembagh+Shahpur+Chinhat+Lucknow+Uttar+Pradesh+226028&output=embed"
+)
 # Same address split into schema.org PostalAddress parts for structured data.
 SITE_POSTAL_ADDRESS = {
-    "streetAddress": "8th Floor, DLF Cyber City, Tower A, Phase III",
-    "addressLocality": "Gurugram",
-    "addressRegion": "Haryana",
-    "postalCode": "122002",
+    "streetAddress": "P-109, Prembagh, Shahpur, Chinhat",
+    "addressLocality": "Lucknow",
+    "addressRegion": "Uttar Pradesh",
+    "postalCode": "226028",
     "addressCountry": "IN",
 }
+SITE_STUDENTS_TRAINED = "10,000+"
 # ─────────────────────────────────────────────────────────────────────────────
 
 # ── SEO defaults ─────────────────────────────────────────────────────────────
-SITE_NAME = "Indore Tutorials"
-SEO_DEFAULT_TITLE = "Indore Tutorials | Online Live Classes, Video Courses & Test Series"
+SITE_NAME = "EduTrellis"
+SEO_DEFAULT_TITLE = "EduTrellis | Online Test Series & Mock Tests for Board and Competitive Exams"
 SEO_DEFAULT_DESCRIPTION = (
-    "Prepare smarter with Indore Tutorials: live online classes, video courses, mock test series, "
-    "previous year papers and e-books for board and competitive exams."
+    "Online test series by EduTrellis: exam-pattern mock tests, PYQs and instant analysis "
+    "for board and competitive exams. 10,000+ students trained."
 )
 SEO_KEYWORDS = (
-    "Indore Tutorials, online coaching, live online classes, video courses, online test series, "
-    "mock tests, previous year papers, e-library, e-books, CBSE, board exam preparation, "
-    "competitive exam preparation"
+    "EduTrellis, online test series, mock tests, mock test series, online mock test, "
+    "previous year papers, PYQ, practice tests, board exam test series, CBSE test series, "
+    "competitive exam test series, SSC mock test, banking mock test, JEE mock test, NEET mock test, "
+    "test series Lucknow"
 )
 SEO_DEFAULT_IMAGE = "img/brand/logo-horizontal.png"
 # ─────────────────────────────────────────────────────────────────────────────
@@ -50,16 +64,20 @@ def site_contact(request):
         {{ site_contact.phone }}
         {{ site_contact.whatsapp_url }}
         {{ site_contact.address }}
+        {{ site_contact.hours }}
     """
     return {
         "site_contact": {
             "email": SITE_EMAIL,
+            "ceo_email": SITE_CEO_EMAIL,
             "phone": SITE_PHONE,
             "phone_display": SITE_PHONE_DISPLAY,
             "whatsapp_number": SITE_WHATSAPP_NUMBER,
             "whatsapp_url": SITE_WHATSAPP_URL,
+            "hours": SITE_SUPPORT_HOURS,
             "address": SITE_ADDRESS,
             "maps_url": SITE_MAPS_URL,
+            "students_trained": SITE_STUDENTS_TRAINED,
         }
     }
 
@@ -118,7 +136,7 @@ def footer_settings(request):
         if not settings:
             settings = FooterSettings.objects.create(
                 email=SITE_EMAIL,
-                copyright_text="Copyright \u00a9 2026 Indore Tutorials. All rights reserved.",
+                copyright_text="Copyright \u00a9 2026 EduTrellis. All rights reserved.",
             )
 
         cache.set(

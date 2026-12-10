@@ -1,8 +1,8 @@
   /* Modern CSS Variables */
         :root {
-            --primary: #FCBC00;
-            --primary-dark: #CF9A00;
-            --primary-light: #FFD54D;
+            --primary: #DC2626;
+            --primary-dark: #B41F1F;
+            --primary-light: #F87171;
             --accent: #14141b;
             --success: #10b981;
             --danger: #ef4444;

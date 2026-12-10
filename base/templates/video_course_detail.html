@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ course.name }} | Online Video Course | Indore Tutorials</title>
+    <title>{{ course.name }} | Online Video Course | EduTrellis</title>
     {% include "partials/seo_meta.html" with seo_title=course.name seo_description=course.description seo_image=course.thumbnail %}
     {% course_jsonld course.name course.description course.thumbnail course.selling_price course.currency course.is_free %}
     
@@ -22,9 +22,9 @@
     <style>
         /* Modern CSS Variables */
         :root {
-            --primary: #FCBC00;
-            --primary-dark: #CF9A00;
-            --primary-light: #FFD54D;
+            --primary: #DC2626;
+            --primary-dark: #B41F1F;
+            --primary-light: #F87171;
             --accent: #14141b;
             --success: #10b981;
             --danger: #ef4444;
@@ -1160,7 +1160,7 @@
             key: data.razorpay_merchant_key,
             amount: data.amount,
             currency: data.currency,
-            name: "Indore Tutorials Platform",
+            name: "EduTrellis Platform",
             description: data.course_name,
             order_id: data.razorpay_order_id,
             prefill: {

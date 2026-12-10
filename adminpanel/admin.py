@@ -522,9 +522,9 @@ class ProductBundleAdmin(admin.ModelAdmin):
 # ============================================
 # ADMIN SITE CUSTOMIZATION
 # ============================================
-admin.site.site_header = "Indore Tutorials Admin Panel"
-admin.site.site_title = "Indore Tutorials Admin"
-admin.site.index_title = "Welcome to Indore Tutorials Administration"
+admin.site.site_header = "EduTrellis Admin Panel"
+admin.site.site_title = "EduTrellis Admin"
+admin.site.index_title = "Welcome to EduTrellis Administration"
 
 
 

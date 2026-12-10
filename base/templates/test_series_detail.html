@@ -7,7 +7,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ test_series.title }} | Online Test Series | Indore Tutorials</title>
+    <title>{{ test_series.title }} | Online Test Series | EduTrellis</title>
     {% include "partials/seo_meta.html" with seo_title=test_series.title seo_description=test_series.description seo_image=test_series.thumbnail %}
     {% course_jsonld test_series.title test_series.description test_series.thumbnail test_series.price "INR" test_series.is_free %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
@@ -17,7 +17,7 @@
 
     <style>
         :root {
-            --sd-accent: {{ test_series.color|default:"#FCBC00" }};
+            --sd-accent: {{ test_series.color|default:"#DC2626" }};
             --sd-ink: #111827;
             --sd-muted: #6b7280;
             --sd-line: #e7e9f0;
@@ -698,7 +698,7 @@
                             prefill: { name: data.user_name || '', email: data.user_email || '', contact: data.user_phone || '' },
                             handler: handlePaymentSuccess,
                             modal: { ondismiss: function () { showToast('Payment cancelled.', 'warning'); reset(); } },
-                            theme: { color: '{{ theme.primary_color|default:"#D4AF37" }}' }
+                            theme: { color: '{{ theme.primary_color|default:"#DC2626" }}' }
                         }).open();
                     } catch (err) {
                         showToast('Could not open the payment window. Please try again.', 'error');

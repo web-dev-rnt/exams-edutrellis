@@ -80,7 +80,7 @@ class DropboxConfigurationForm(forms.ModelForm):
             "app_key": forms.TextInput(attrs={"class": "backup-input", "autocomplete": "off"}),
             "app_secret": forms.PasswordInput(attrs={"class": "backup-input", "autocomplete": "new-password"}, render_value=False),
             "refresh_token": forms.PasswordInput(attrs={"class": "backup-input", "autocomplete": "new-password"}, render_value=False),
-            "backup_folder": forms.TextInput(attrs={"class": "backup-input", "placeholder": "/indore-tutorials-backup"}),
+            "backup_folder": forms.TextInput(attrs={"class": "backup-input", "placeholder": "/edutrellis-backup"}),
         }
 
     def __init__(self, *args, **kwargs):
@@ -94,7 +94,7 @@ class DropboxConfigurationForm(forms.ModelForm):
         folder = self.cleaned_data["backup_folder"].strip()
         if not folder.startswith("/"):
             folder = f"/{folder}"
-        return folder.rstrip("/") or "/indore-tutorials-backup"
+        return folder.rstrip("/") or "/edutrellis-backup"
 
     def clean_app_secret(self):
         value = self.cleaned_data.get("app_secret", "").strip()
@@ -176,7 +176,7 @@ class DeveloperPopupForm(forms.ModelForm):
             }),
             'whatsapp_number': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': '917905817391'
+                'placeholder': '919194130645'
             }),
             'linkedin_url': forms.URLInput(attrs={
                 'class': 'form-control',
@@ -397,7 +397,7 @@ class StatCardForm(forms.ModelForm):
                 }
             ),
             'number': forms.TextInput(
-                attrs={'class': 'form-control', 'placeholder': '4 Crore+'}
+                attrs={'class': 'form-control', 'placeholder': '10,000+'}
             ),
             'label': forms.TextInput(
                 attrs={'class': 'form-control', 'placeholder': 'Users'}
@@ -497,7 +497,7 @@ class WhyChooseUsItemForm(forms.ModelForm):
             'title': forms.TextInput(
                 attrs={
                     'class': 'form-control',
-                    'placeholder': 'Trusted by 4+ crore learners',
+                    'placeholder': 'Trusted by 10,000+ students',
                 }
             ),
             'description': forms.Textarea(
@@ -560,7 +560,7 @@ class NavbarSettingsForm(forms.ModelForm):
                 attrs={'class': 'form-control', 'accept': 'image/x-icon,image/png,image/jpeg'}
             ),
             'contact_number': forms.TextInput(
-                attrs={'class': 'form-control', 'placeholder': '7905817391'}
+                attrs={'class': 'form-control', 'placeholder': '9194130645'}
             ),
             'contact_hours': forms.TextInput(
                 attrs={'class': 'form-control', 'placeholder': '(10 AM to 7 PM)'}
